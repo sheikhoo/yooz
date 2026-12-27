@@ -1,0 +1,47 @@
+﻿Summary:
+  Success rate:	0.14%
+  Total:	1018.0186 ms
+  Slowest:	117.3763 ms
+  Fastest:	117.3763 ms
+  Average:	117.3763 ms
+  Requests/sec:	701.3624
+
+  Total data:	14 B
+  Size/request:	14 B
+  Size/sec:	13 B
+
+Response time histogram:
+  117.376 ms [1] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+  117.376 ms [0] |
+
+Response time distribution:
+  10.00% in 117.3763 ms
+  25.00% in 117.3763 ms
+  50.00% in 117.3763 ms
+  75.00% in 117.3763 ms
+  90.00% in 117.3763 ms
+  95.00% in 117.3763 ms
+  99.00% in 117.3763 ms
+  99.90% in 117.3763 ms
+  99.99% in 117.3763 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	43.1304 ms, 43.1304 ms, 43.1304 ms
+  DNS-lookup:	0.0041 ms, 0.0041 ms, 0.0041 ms
+  First byte:	117.3748 ms, 117.3748 ms, 117.3748 ms
+
+Status code distribution:
+  [200] 1 responses
+
+Error distribution:
+  [713] Only one usage of each socket address (protocol/network address/port) is normally permitted. (os error 10048)

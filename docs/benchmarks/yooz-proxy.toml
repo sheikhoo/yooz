@@ -1,0 +1,39 @@
+# Benchmark config: Spring Boot JAR behind YOOZ.
+# Paths are rewritten by scripts/benchmark.ps1 for a local run.
+
+[server]
+name = "yooz-bench-proxy"
+http_bind = "127.0.0.1:18080"
+management_bind = "127.0.0.1:19090"
+shutdown_timeout_seconds = 15
+
+[storage]
+data_dir = "./docs/benchmarks/work/proxy-data"
+database = "./docs/benchmarks/work/proxy-data/yooz.db"
+logs_dir = "./docs/benchmarks/work/proxy-data"
+artifacts_dir = "./docs/benchmarks/work/proxy-data/artifacts"
+staging_dir = "./docs/benchmarks/work/proxy-data/staging"
+
+[isolation]
+mode = "off"
+
+[java]
+min_version = 21
+
+[[applications]]
+id = "sample"
+jar = "examples/sample-spring-boot/target/sample-spring-boot-0.1.0.jar"
+args = ["--server.port=18081"]
+backend_address = "127.0.0.1:18081"
+auto_start = true
+startup_timeout_seconds = 60
+shutdown_timeout_seconds = 15
+
+[applications.health]
+type = "http"
+host = "127.0.0.1"
+port = 18081
+path = "/hello"
+
+[applications.restart]
+enabled = false

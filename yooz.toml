@@ -1,0 +1,114 @@
+# YOOZ configuration. Unknown keys are rejected. Applications are optional; `yooz run` starts
+# every application with auto_start = true and stops them on graceful shutdown.
+# The management listener is loopback-only by default. Remote binds require TLS
+# and authentication. Create the first user with Console bootstrap or
+# `YOOZ_PASSWORD=... yooz user create --username admin`.
+
+[server]
+name = "yooz-local"
+http_bind = "127.0.0.1:8080"
+management_bind = "127.0.0.1:9090"
+shutdown_timeout_seconds = 30
+console_dir = "./yooz-console/out"
+# tls_cert = "./certs/app.crt"
+# tls_key = "./certs/app.key"
+# management_tls_cert = "./certs/mgmt.crt"
+# management_tls_key = "./certs/mgmt.key"
+# console_origins = ["https://console.example"]
+
+[metrics]
+sample_interval_seconds = 5
+retention_samples = 120
+
+[auth]
+session_ttl_seconds = 28800
+login_max_attempts = 5
+login_window_seconds = 60
+
+[storage]
+data_dir = "./data"
+database = "./data/yooz.db"
+logs_dir = "./logs"
+artifacts_dir = "./data/artifacts"
+staging_dir = "./data/staging"
+max_upload_bytes = 67108864
+max_extract_bytes = 268435456
+max_extract_entry_bytes = 67108864
+max_extract_entries = 10000
+max_retained_deployments = 5
+# Keep the key outside data_dir. Prefer YOOZ_SECRETS_KEY in the process
+# environment. Application env values cannot be stored without a key.
+# secrets_key_file = "C:\\yooz-keys\\secrets.key"
+
+[limits]
+max_connections = 10000
+max_concurrent_requests = 10000
+max_request_body_bytes = 10485760
+max_header_bytes = 32768
+max_header_count = 100
+request_timeout_seconds = 60
+idle_timeout_seconds = 75
+
+[proxy]
+preserve_host = true
+trust_forwarded_headers = false
+trusted_proxies = []
+allowed_backend_cidrs = ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+connect_timeout_seconds = 5
+pool_idle_timeout_seconds = 30
+read_timeout_seconds = 30
+
+[health]
+war_enabled = true
+interval_seconds = 5
+connect_timeout_seconds = 1
+timeout_seconds = 2
+unhealthy_threshold = 3
+healthy_threshold = 1
+# Application process probes are loopback-only unless this is true.
+# allow_private_application_probes = false
+
+[isolation]
+# off keeps the previous same-account launch. required fails closed if
+# a requested OS control cannot be applied.
+mode = "off"
+# Windows example:
+# mode = "required"
+# memory_bytes = 1073741824
+# cpu_percent = 80
+# Linux example:
+# mode = "required"
+# user = "yooz-app"
+# group = "yooz-app"
+# cgroup = "/sys/fs/cgroup/yooz/apps"
+# memory_bytes = 1073741824
+# cpu_percent = 80
+
+[java]
+min_version = 21
+# home = "C:\\Program Files\\Java\\jdk-21"
+
+# Example reverse-proxy target for the sample JAR. Uncomment after the JAR is built.
+# [[backends]]
+# id = "sample"
+# address = "127.0.0.1:18081"
+#
+# [[routes]]
+# id = "sample"
+# path_prefix = "/"
+# backend = "sample"
+#
+# [[applications]]
+# id = "sample"
+# jar = "examples/sample-spring-boot/target/sample-spring-boot-0.1.0.jar"
+# args = ["--server.port=18081"]
+# backend_address = "127.0.0.1:18081"
+# auto_start = true
+# startup_timeout_seconds = 60
+# shutdown_timeout_seconds = 30
+#
+# [applications.health]
+# type = "http"
+# host = "127.0.0.1"
+# port = 18081
+# path = "/hello"

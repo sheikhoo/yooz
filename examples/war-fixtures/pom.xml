@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>local.yooz</groupId>
+    <artifactId>war-fixtures</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>YOOZ Phase 8 WAR fixtures</name>
+    <description>Representative WAR fixtures for later container tests. These are not a YOOZ Servlet runtime.</description>
+    <modules>
+        <module>minimal-hello</module>
+        <module>annotated-hello</module>
+        <module>static-files</module>
+        <module>isolation-a</module>
+        <module>isolation-b</module>
+        <module>phase10-suite</module>
+    </modules>
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+    </properties>
+</project>

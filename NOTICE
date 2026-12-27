@@ -1,0 +1,15 @@
+YOOZ third-party notices
+
+This file lists third-party components that YOOZ redistributes or
+shades. It does not license YOOZ. The project license has not been
+selected.
+
+jakarta.servlet-api 6.1.0
+License: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+Use: shaded into yooz-runtime.jar
+
+Console production dependencies include packages under MIT, Apache-2.0,
+ISC, BSD, MPL-2.0, and other licenses inventoried in
+docs/third-party-licenses.md.
+
+Rust dependencies are inventoried in docs/third-party-licenses.md.

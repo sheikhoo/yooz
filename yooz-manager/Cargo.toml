@@ -1,0 +1,22 @@
+[package]
+name = "yooz-manager"
+description = "YOOZ process lifecycle, health checks, and executable JAR supervision."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+yooz-core = { path = "../yooz-core" }
+yooz-isolate = { path = "../yooz-isolate" }
+
+[dev-dependencies]
+tokio.workspace = true
+yooz-core = { path = "../yooz-core" }
+
+[lints]
+workspace = true

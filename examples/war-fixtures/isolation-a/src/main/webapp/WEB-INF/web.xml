@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1"
+         metadata-complete="true">
+    <servlet>
+        <servlet-name>shared</servlet-name>
+        <servlet-class>local.yooz.war.SharedNameServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>shared</servlet-name>
+        <url-pattern>/id</url-pattern>
+    </servlet-mapping>
+</web-app>

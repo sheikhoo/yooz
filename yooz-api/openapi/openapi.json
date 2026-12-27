@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "YOOZ Management API",
+    "version": "0.1.0",
+    "description": "Phase 7 Management API. All /api/v1 endpoints except login, bootstrap, and status require a bearer token. Uploaded JARs are stored as immutable deployments."
+  },
+  "servers": [{ "url": "http://127.0.0.1:9090" }],
+  "paths": {
+    "/api/v1/auth/status": {
+      "get": {
+        "operationId": "getAuthStatus",
+        "responses": { "200": { "description": "Whether bootstrap is required" } }
+      }
+    },
+    "/api/v1/auth/bootstrap": {
+      "post": {
+        "operationId": "bootstrapAdmin",
+        "responses": { "200": { "description": "Created the first administrator and session" }, "409": { "description": "Users already exist" } }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "responses": { "200": { "description": "Session token" }, "401": { "description": "Invalid credentials" }, "429": { "description": "Rate limited" } }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": { "200": { "description": "Session ended" }, "401": { "description": "Authentication required" } }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "responses": { "200": { "description": "Authenticated principal" }, "401": { "description": "Authentication required" } }
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "operationId": "listAuditEvents",
+        "responses": { "200": { "description": "Paginated audit events" }, "403": { "description": "Administrator role required" } }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "responses": { "200": { "description": "OpenAPI document" } }
+      }
+    },
+    "/api/v1/system/info": {
+      "get": {
+        "operationId": "getSystemInfo",
+        "responses": { "200": { "description": "Server identity including stable serverId" } }
+      }
+    },
+    "/api/v1/system/health": {
+      "get": {
+        "operationId": "getSystemHealth",
+        "responses": { "200": { "description": "Management health" } }
+      }
+    },
+    "/api/v1/system/metrics/summary": {
+      "get": {
+        "operationId": "getSystemMetricsSummary",
+        "responses": { "200": { "description": "Core vs JVM resource metrics and request statistics" } }
+      }
+    },
+    "/api/v1/system/metrics/history": {
+      "get": {
+        "operationId": "getSystemMetricsHistory",
+        "responses": { "200": { "description": "Bounded retained request metric samples" } }
+      }
+    },
+    "/api/v1/system/configuration": {
+      "get": {
+        "operationId": "getSystemConfiguration",
+        "responses": { "200": { "description": "Redacted configuration" } }
+      }
+    },
+    "/api/v1/applications": {
+      "get": {
+        "operationId": "listApplications",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "size", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100 } }
+        ],
+        "responses": { "200": { "description": "Paginated applications" }, "400": { "description": "Validation error" } }
+      },
+      "post": {
+        "operationId": "createApplication",
+        "responses": { "201": { "description": "Registered application" }, "400": { "description": "Validation error" }, "409": { "description": "Conflict" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}": {
+      "get": {
+        "operationId": "getApplication",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Application" }, "404": { "description": "Not found" } }
+      },
+      "delete": {
+        "operationId": "deleteApplication",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "204": { "description": "Deleted" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/start": {
+      "post": {
+        "operationId": "startApplication",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Accepted operation" }, "404": { "description": "Not found" }, "409": { "description": "Conflict" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/stop": {
+      "post": {
+        "operationId": "stopApplication",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Accepted operation" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/restart": {
+      "post": {
+        "operationId": "restartApplication",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Accepted operation" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/logs": {
+      "get": {
+        "operationId": "getApplicationLogs",
+        "parameters": [
+          { "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "level", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Filtered retained log lines" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/logs/stream": {
+      "get": {
+        "operationId": "streamApplicationLogs",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Server-Sent Events log snapshots" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/metrics": {
+      "get": {
+        "operationId": "getApplicationMetrics",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Application process CPU/RSS distinct from Core RSS, plus isolation mode and whether the OS applied it" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/applications/{applicationId}/jvm": {
+      "get": {
+        "operationId": "getApplicationJvm",
+        "parameters": [{ "name": "applicationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Detected JVM identity plus live process metrics. Heap and threads are null when jcmd cannot attach." }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/deployments": {
+      "get": {
+        "operationId": "listDeployments",
+        "responses": { "200": { "description": "Paginated deployments" } }
+      },
+      "post": {
+        "operationId": "createDeployment",
+        "responses": { "201": { "description": "Validated immutable deployment" }, "400": { "description": "Invalid artifact" }, "413": { "description": "Upload too large" } }
+      }
+    },
+    "/api/v1/deployments/{deploymentId}": {
+      "get": {
+        "operationId": "getDeployment",
+        "parameters": [{ "name": "deploymentId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Deployment" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/deployments/{deploymentId}/activate": {
+      "post": {
+        "operationId": "activateDeployment",
+        "responses": { "202": { "description": "Accepted operation" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/deployments/{deploymentId}/rollback": {
+      "post": {
+        "operationId": "rollbackDeployment",
+        "responses": { "202": { "description": "Accepted operation" }, "404": { "description": "Not found" }, "409": { "description": "No previous deployment" } }
+      }
+    },
+    "/api/v1/operations": {
+      "get": {
+        "operationId": "listOperations",
+        "responses": { "200": { "description": "Paginated operations" } }
+      }
+    },
+    "/api/v1/operations/{operationId}": {
+      "get": {
+        "operationId": "getOperation",
+        "parameters": [{ "name": "operationId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Operation" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/events/stream": {
+      "get": {
+        "operationId": "streamEvents",
+        "responses": { "200": { "description": "Server-Sent Events stream" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorEnvelope": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "requestId"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "requestId": { "type": "string" },
+              "details": { "type": "array" }
+            }
+          }
+        }
+      },
+      "AcceptedOperation": {
+        "type": "object",
+        "required": ["operationId", "status", "resource"],
+        "properties": {
+          "operationId": { "type": "string" },
+          "status": { "type": "string" },
+          "resource": { "type": "string" }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "required": ["items", "page", "size", "totalItems", "totalPages"]
+      }
+    }
+  }
+}

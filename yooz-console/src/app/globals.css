@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --yooz-bg: #070b14;
+  --yooz-sidebar: #0a101b;
+  --yooz-surface: #0e1624;
+  --yooz-border: #1c2a3d;
+  --yooz-primary: #22d3ee;
+  --yooz-success: #34d399;
+  --yooz-warning: #fbbf24;
+  --yooz-danger: #f87171;
+  --yooz-text: #e8eef6;
+  --yooz-muted: #8fa0b5;
+}
+
+@theme inline {
+  --color-background: var(--yooz-bg);
+  --color-sidebar: var(--yooz-sidebar);
+  --color-surface: var(--yooz-surface);
+  --color-border: var(--yooz-border);
+  --color-primary: var(--yooz-primary);
+  --color-success: var(--yooz-success);
+  --color-warning: var(--yooz-warning);
+  --color-danger: var(--yooz-danger);
+  --color-foreground: var(--yooz-text);
+  --color-muted: var(--yooz-muted);
+  --font-sans: var(--font-inter);
+  --font-persian: var(--font-vazirmatn);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--yooz-bg);
+  color: var(--yooz-text);
+}
+
+body {
+  font-family: var(--font-inter), var(--font-vazirmatn), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yooz-primary);
+  outline-offset: 2px;
+}
+
+.yooz-panel {
+  border: 1px solid var(--yooz-border);
+  background: var(--yooz-surface);
+  border-radius: 0.75rem;
+}
+
+.yooz-input {
+  margin-top: 0.35rem;
+  width: 100%;
+  border: 1px solid var(--yooz-border);
+  background: var(--yooz-bg);
+  color: var(--yooz-text);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.yooz-btn,
+.yooz-btn-primary,
+.yooz-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.yooz-btn {
+  border: 1px solid var(--yooz-border);
+  color: var(--yooz-text);
+}
+
+.yooz-btn:hover,
+.yooz-btn-danger:hover {
+  background: color-mix(in srgb, var(--yooz-surface) 70%, white 4%);
+}
+
+.yooz-btn-primary {
+  background: var(--yooz-primary);
+  color: #041018;
+}
+
+.yooz-btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.yooz-btn-danger {
+  border: 1px solid color-mix(in srgb, var(--yooz-danger) 55%, transparent);
+  color: var(--yooz-danger);
+}

@@ -1,0 +1,33 @@
+# Benchmark config: WAR application through YOOZ.
+# Paths are rewritten by scripts/benchmark.ps1 for a local run.
+
+[server]
+name = "yooz-bench-war"
+http_bind = "127.0.0.1:18082"
+management_bind = "127.0.0.1:19091"
+shutdown_timeout_seconds = 15
+
+[storage]
+data_dir = "./docs/benchmarks/work/war-data"
+database = "./docs/benchmarks/work/war-data/yooz.db"
+logs_dir = "./docs/benchmarks/work/war-data"
+artifacts_dir = "./docs/benchmarks/work/war-data/artifacts"
+staging_dir = "./docs/benchmarks/work/war-data/staging"
+
+[isolation]
+mode = "off"
+
+[java]
+min_version = 21
+
+[[applications]]
+id = "hello"
+artifact_type = "WAR"
+jar = "examples/war-fixtures/minimal-hello/target/minimal-hello.war"
+context_path = "/"
+auto_start = true
+startup_timeout_seconds = 60
+shutdown_timeout_seconds = 15
+
+[applications.restart]
+enabled = false

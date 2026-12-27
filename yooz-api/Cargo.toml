@@ -1,0 +1,47 @@
+[package]
+name = "yooz-api"
+description = "YOOZ Management API, SQLite metadata, and event stream."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum.workspace = true
+hyper.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tower.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zip.workspace = true
+yooz-core = { path = "../yooz-core" }
+yooz-manager = { path = "../yooz-manager" }
+sysinfo = "0.40.5"
+argon2 = "0.6.0"
+aes-gcm = "0.11.1"
+rand = "0.10.5"
+hyper-util.workspace = true
+rustls = "0.23.49"
+tokio-rustls = "0.26.6"
+rustls-pemfile = "2.2.0"
+
+[dev-dependencies]
+http-body-util.workspace = true
+zip.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+yooz-core = { path = "../yooz-core" }
+yooz-manager = { path = "../yooz-manager" }
+rcgen = "0.14.12"
+rusqlite.workspace = true
+
+[lints]
+workspace = true

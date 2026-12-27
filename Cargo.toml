@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "yooz-core",
+    "yooz-isolate",
+    "yooz-manager",
+    "yooz-api",
+    "yooz-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100.1"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+axum = { version = "0.8.9", features = ["multipart"] }
+bytes = "1.12.2"
+clap = { version = "4.6.10", features = ["derive"] }
+http = "1.6.0"
+http-body = "1.1.0"
+http-body-util = "0.1.5"
+hyper = { version = "1.13.1", default-features = false, features = ["http1", "server", "client"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio", "http1", "server", "client", "client-legacy"] }
+serde = { version = "1.0.230", features = ["derive"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+serde_json = "1.0.157"
+sha2 = "0.10.9"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+thiserror = "2.0.23"
+time = { version = "0.3.47", features = ["formatting", "parsing"] }
+tower = "0.5.2"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "io-util", "process", "fs"] }
+tokio-stream = { version = "0.1.17", features = ["sync"] }
+toml = "1.2.3"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
+uuid = { version = "1.30.0", features = ["v4"] }
